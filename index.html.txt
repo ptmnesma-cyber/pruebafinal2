@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabajo Final - Electiva Web 1</title>
+
+    <style>
+        /* --- ESTILOS ADAPTADOS AL TRABAJO FINAL --- */
+
+        /* Tipografía suave y moderna para toda la página */
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            color: #444;
+            margin: 0;
+            padding: 0;
+            background-color: #fdfbfd;
+        }
+
+        /* Desplazamiento suave al usar los enlaces ancla del menú */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Título principal de bienvenida */
+        #titlep {
+            font-weight: 300;
+            letter-spacing: -0.5px;
+            color: #2c3e50;
+        }
+
+        /* Contenedor del párrafo de introducción (Con sombra rosa aplicada) */
+        #intro.tarjeta-parrafo {
+            border: 1px dashed #ffb3c1;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            background-color: #ffffff;
+            /* Sombra rosa envolvente */
+            box-shadow: 0 6px 18px rgba(255, 105, 180, 0.18);
+            transition: box-shadow 0.3s ease;
+        }
+
+        #intro.tarjeta-parrafo:hover {
+            box-shadow: 0 8px 24px rgba(255, 105, 180, 0.28);
+        }
+
+        #intro p {
+            margin: 0;
+            line-height: 1.7;
+            color: #555;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        #intro p strong {
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Títulos principales de cada sección */
+        #lenguajes h1, #frameworks h1, #os h1 {
+            font-size: 1.35rem;
+            font-weight: 400;
+            letter-spacing: 0.2px;
+            margin-bottom: 14px;
+            color: #2b2b2b;
+        }
+
+        /* Contenedores principales (Grilla de 3 columnas con borde y sombra rosa) */
+        #visorlenguajes, 
+        #visorframeworks, 
+        #visorsoperativos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            border: 1.5px solid #ffccd5;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 35px;
+            background-color: #ffffff;
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.15);
+        }
+
+        /* Tarjetas individuales (Sombra rosa estilo hoja) */
+        #visorlenguajes > div, 
+        #visorframeworks > div, 
+        #visorsoperativos > div {
+            border: 1px solid #fff0f3;
+            padding: 22px 16px;
+            text-align: center;
+            border-radius: 10px;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            box-shadow: 0 6px 14px rgba(255, 105, 180, 0.18);
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Animación y sombreado rosa más intenso al pasar el cursor */
+        #visorlenguajes > div:hover, 
+        #visorframeworks > div:hover, 
+        #visorsoperativos > div:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(255, 105, 180, 0.35);
+        }
+
+        /* Círculo para la imagen del ícono */
+        #visorlenguajes div img, 
+        #visorframeworks div img, 
+        #visorsoperativos div img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 1.5px solid #ffccd5;
+            
+            /* Ajustes para enderezar y centrar la imagen */
+            object-fit: cover;
+            object-position: center;
+            
+            margin-bottom: 16px;
+            display: block;
+            background-color: #fff0f3;
+            font-size: 0;
+        }
+
+        /* Título de cada tecnología */
+        #visorlenguajes h4, 
+        #visorframeworks h4, 
+        #visorsoperativos h4 {
+            margin: 0 0 8px 0;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #2c3e50;
+            width: 100%;
+            text-align: center;
+            letter-spacing: 0.1px;
+        }
+
+        /* Párrafo descriptivo suave */
+        #visorlenguajes p, 
+        #visorframeworks p, 
+        #visorsoperativos p {
+            font-size: 0.85rem;
+            color: #667085;
+            margin: 0;
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        /* Adaptabilidad para pantallas móviles */
+        @media (max-width: 768px) {
+            #visorlenguajes, #visorframeworks, #visorsoperativos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            #visorlenguajes, #visorframeworks, #visorsoperativos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR CON ENLACES ANCLA -->
+    <header class="header">
+        <div class="container navbar">
+            <a href="#" class="brand-logo">Mi<span>Sitio</span></a>
+
+            <button class="hamburger-toggle" id="hamburger" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li class="nav-item"><a href="#lenguajes" class="nav-link active">Lenguajes</a></li>
+                    <li class="nav-item"><a href="#frameworks" class="nav-link">Frameworks</a></li>
+                    <li class="nav-item"><a href="#os" class="nav-link">S.Operativos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+        <div class="container">
+            <h1 id="titlep">Bienvenidos al Examen</h1>
+
+            <!-- TARJETA DE INTRODUCCIÓN CON SOMBRA ROSA -->
+            <div id="intro" class="tarjeta-parrafo">
+                <p>
+                    Programar es el arte de transformar ideas abstractas en instrucciones l&oacute;gicas que las
+                    computadoras puedan ejecutar. A trav&eacute;s de <strong>lenguajes de
+                    programaci&oacute;n</strong> como Python, C# o JavaScript, construimos la arquitectura
+                    b&aacute;sica de cualquier software. Para agilizar este proceso existen los
+                    <strong>frameworks</strong> —como React, Django o Flutter—, estructuras predefinidas que evitan
+                    "reinventar la rueda", offrant herramientas listas para usar que mejoran la seguridad, la
+                    mantenibilidad y la velocidad de desarrollo. Todo este ecosistema cobra vida sobre los
+                    <strong>sistemas operativos</strong>: <strong>Linux</strong> lidera en servidores y desarrollo
+                    backend; <strong>Windows</strong> domina el sector empresarial y de videojuegos;
+                    <strong>macOS</strong> es la plataforma clave para el ecosistema Apple; mientras que
+                    <strong>Android e iOS</strong> reciben aplicaciones m&oacute;viles nativas o construidas
+                    mediante frameworks multiplataforma. En conjunto, el lenguaje aporta la l&oacute;gica, el
+                    framework acelera la creaci&oacute;n y el sistema operativo proporciona el terreno donde la
+                    tecnolog&iacute;a finalmente se ejecuta.
+                </p>
+            </div>
+
+            <!-- SECCIÓN LENGUAJES -->
+            <div id="lenguajes">
+                <h1>Lenguajes</h1>
+            </div>
+            <div id="visorlenguajes">
+                <div>
+                    <img src="imagenes/lenguajes/csharp.jpg" alt="C Sharp">
+                    <h4>C Sharp</h4>
+                    <p>Lenguaje multiparadigma desarrollado por Microsoft para la plataforma .NET.</p>
+                </div>
+                <div>
+                    <img src="imagenes/lenguajes/java.jpg" alt="Java">
+                    <h4>Java</h4>
+                    <p>Lenguaje orientado a objetos enfocado en la portabilidad entre plataformas.</p>
+                </div>
+                <div>
+                    <img src="imagenes/lenguajes/js.jpg" alt="JavaScript">
+                    <h4>JavaScript</h4>
+                    <p>Lenguaje clave para el desarrollo web interactivo en el cliente y servidor.</p>
+                </div>
+                <div>
+                    <img src="imagenes/lenguajes/php.jpg" alt="PHP">
+                    <h4>PHP</h4>
+                    <p>Lenguaje de programación del lado del servidor ampliamente usado en la web.</p>
+                </div>
+                <div>
+                    <img src="imagenes/lenguajes/python.jpg" alt="Python">
+                    <h4>Python</h4>
+                    <p>Lenguaje versátil y de sintaxis limpia usado en IA, web y ciencia de datos.</p>
+                </div>
+            </div>
+
+            <!-- SECCIÓN FRAMEWORKS -->
+            <div id="frameworks">
+                <h1>Frameworks</h1>
+            </div>
+            <div id="visorframeworks">
+                <div>
+                    <img src="imagenes/frameworks/angular.jpg" alt="Angular">
+                    <h4>Angular</h4>
+                    <p>Framework de desarrollo web creado por Google para aplicaciones SPA.</p>
+                </div>
+                <div>
+                    <img src="imagenes/frameworks/django.jpg" alt="Django">
+                    <h4>Django</h4>
+                    <p>Framework web de alto nivel basado en Python enfocado en rapidez y diseño limpio.</p>
+                </div>
+                <div>
+                    <img src="imagenes/frameworks/laravel.jpg" alt="Laravel">
+                    <h4>Laravel</h4>
+                    <p>Framework de desarrollo web en PHP con sintaxis elegante y expresiva.</p>
+                </div>
+                <div>
+                    <img src="imagenes/frameworks/svelty.jpg" alt="Svelte">
+                    <h4>Svelte</h4>
+                    <p>Compilador que convierte componentes en código JavaScript eficiente sin Virtual DOM.</p>
+                </div>
+                <div>
+                    <img src="imagenes/frameworks/vue.jpg" alt="Vue.js">
+                    <h4>Vue.js</h4>
+                    <p>Framework progresivo de JavaScript para la construcción de interfaces de usuario.</p>
+                </div>
+            </div>
+
+            <!-- SECCIÓN SISTEMAS OPERATIVOS -->
+            <div id="os">
+                <h1>Sistemas Operativos</h1>
+            </div>
+            <div id="visorsoperativos">
+                <div>
+                    <img src="imagenes/soperativos/android.jpg" alt="Android">
+                    <h4>Android</h4>
+                    <p>Sistema operativo móvil desarrollado por Google basado en el núcleo Linux.</p>
+                </div>
+                <div>
+                    <img src="imagenes/soperativos/ios.jpg" alt="iOS">
+                    <h4>iOS</h4>
+                    <p>Sistema operativo móvil de Apple exclusivo para sus dispositivos iPhone.</p>
+                </div>
+                <div>
+                    <img src="imagenes/soperativos/linux.jpg" alt="Linux">
+                    <h4>Linux</h4>
+                    <p>Sistema operativo de código abierto ampliamente utilizado en servidores y desarrollo.</p>
+                </div>
+                <div>
+                    <img src="imagenes/soperativos/macos.jpg" alt="macOS">
+                    <h4>macOS</h4>
+                    <p>Sistema operativo de escritorio desarrollado por Apple para sus computadoras Mac.</p>
+                </div>
+                <div>
+                    <img src="imagenes/soperativos/windows.jpg" alt="Windows">
+                    <h4>Windows</h4>
+                    <p>Sistema operativo dominante en el entorno empresarial y de videojuegos.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>MiSitio Web</h4>
+                    <p>Una plantilla base moderna y lista para tus proyectos.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#servicios">Servicios</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <p>Email: info@misitio.com</p>
+                    <p>Teléfono: +123 456 789</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 MiSitio Web. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            if (hamburger && navMenu) {
+                hamburger.addEventListener('click', () => {
+                    hamburger.classList.toggle('active');
+                    navMenu.classList.toggle('active');
+                });
+
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        hamburger.classList.remove('active');
+                        navMenu.classList.remove('active');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
